@@ -1,0 +1,82 @@
+{
+"schema_version": "v0.0.1", # Schema Version
+"schema_url": "https://example.com/schema.json",
+"version": "000000",       # Version of the Data (i.e. Release or Commit, used to detect changes maybe also use as E-Tag HEADER
+"configurations":[
+	{
+		"name": "Eventname Year",
+		"slug": "eventname-year",
+		"homepage": "https://your-event.tld",
+		"start": "YY-DD-MM",
+		"end": "YY-DD-MM",
+		"theme": {
+			"light": {
+				"backgound-color": "#AAAAA",
+				"text-color": "#AAAAA",
+				"primary-color": "#AAAAA",
+				"seconday-color": "#AAAAA",
+				"tertiary-color": "#AAAAA",
+				"icon": "https://example.com/icon.png", # Icon in the UI
+				"app-icon": "https://example.com/icon.png", # Homescreen Icon ???
+			        # Maybe some more things
+				# URLs may be absolute (including protocol) or relative to the config.json file	
+			},
+			"dark": {
+				# Same as above
+			}
+		},
+		"location": {
+			"coordinates": {
+				"lat": "00",
+				"long": "00"
+			},
+			"address": "Eventlocation\n00000 City\nState\nCountry"
+		},
+		"wireless-configurations": [
+			{
+				"name": "Public",
+				"desciption": "Our free public WiFi",
+				"ssid": "Event-Wifi",
+				"wireless": [
+					# List of possible SSID/Band Combinations
+					{
+						"ssid": "Event-Wifi",
+						"band": "2.4",
+						"hidden": false
+					},
+					{
+						"ssid": "Event-Wifi 6GHz",
+						"band": "6",
+						"hidden": false
+					}
+				],
+				"ui_fields": [],
+				"authentication_method": "WPA/WPA2/WPA-Enterprise....",
+				"authentication_settings":{
+					# All the Authentication Method specific settings
+				}
+			},
+			{
+				...
+				"name": "Login",
+				"desciption": "Staff Wifi",
+				"ui_fields": [
+					{
+						"name": "user",
+						"display": "User ID",
+						"type": "text"
+					},
+					{
+						"name": "passwd",
+						"display": "Password",
+						"type": "password"
+					}
+				]
+				...
+				# In method $<field_name> is replaced with the users value
+			}
+
+		]
+	}
+]
+}
